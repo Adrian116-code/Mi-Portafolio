@@ -1,6 +1,6 @@
 # Portafolio
 
-# 🌐 Mi Portafolio Profesional
+# Mi Portafolio Profesional
 
 ¡Hola! Soy Adrian de la Puente, estudiante de Ingeniería de Sistemas. Este repositorio contiene el código fuente de mi sitio web personal, diseñado para mostrar mis proyectos, habilidades y trayectoria técnica.
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 🚀 Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 Para este proyecto utilicé un stack enfocado en el rendimiento y la tipación fuerte:
 
@@ -17,7 +17,7 @@ Para este proyecto utilicé un stack enfocado en el rendimiento y la tipación f
 
 ---
 
-## 🛠️ Características Principales
+## Características Principales
 
 - **Diseño Responsivo:** Adaptabilidad total a cualquier tamaño de pantalla.
 - **Navegación Fluida:** Experiencia de usuario (UX) optimizada para reclutadores.
@@ -26,7 +26,7 @@ Para este proyecto utilicé un stack enfocado en el rendimiento y la tipación f
 
 ---
 
-## 📦 Instalación y Uso Local
+## Instalación y Uso Local
 
 Si deseas clonar este proyecto para verlo localmente:
 
