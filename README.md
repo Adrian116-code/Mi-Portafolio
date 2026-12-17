@@ -20,7 +20,6 @@ Para este proyecto utilicé un stack enfocado en el rendimiento y la tipación f
 - **Diseño Responsivo:** Adaptabilidad total a cualquier tamaño de pantalla.
 - **Navegación Fluida:** Experiencia de usuario (UX) optimizada para reclutadores.
 - **Sección de Proyectos Dinámica:** Conexión visual con mis trabajos más relevantes.
-- **Formulario de Contacto:** Integración directa para oportunidades laborales.
 
 ---
 
