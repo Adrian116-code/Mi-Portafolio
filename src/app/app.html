@@ -1,33 +1,52 @@
 <header>
   <nav>
-    <div class="logo">Mi Portafolio</div>
+    <a class="logo" href="#inicio" (click)="closeMenu()">Mi Portafolio</a>
 
-    <button class="menu-toggle" aria-label="Abrir menú" (click)="toggleMenu()">
-      <i class="fas" [class.fa-bars]="!menuAbierto" [class.fa-times]="menuAbierto"></i>
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuAbierto"
+      [attr.aria-label]="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggleMenu()">
+      <i class="fas" [class.fa-bars]="!menuAbierto" [class.fa-times]="menuAbierto" aria-hidden="true"></i>
     </button>
 
-    <div class="nav-links" [class.active]="menuAbierto">
-      <a class="menu-item" href="#inicio" (click)="toggleMenu()">Inicio</a>
-      <a href="#proyectos" (click)="toggleMenu()">Proyectos</a>
-      <a href="#certificados" (click)="toggleMenu()">Certificados</a>
-      <a href="#conocimientos" (click)="toggleMenu()">Conocimientos</a>
-    </div>
+    <ul class="nav-links" [class.active]="menuAbierto">
+      <li><a href="#inicio" (click)="closeMenu()">Inicio</a></li>
+      <li><a href="#proyectos" (click)="closeMenu()">Proyectos</a></li>
+      <li><a href="#certificados" (click)="closeMenu()">Certificados</a></li>
+      <li><a href="#conocimientos" (click)="closeMenu()">Conocimientos</a></li>
+      <li><a href="#contacto" (click)="closeMenu()">Contacto</a></li>
+    </ul>
   </nav>
 </header>
 
 <section id="inicio" class="hero">
   <div class="hero-content">
-    <span class="badge">Practicante de Sistemas | Angular & TypeScript | Firebase | UI/UX Design</span>
+    <span class="badge">Practicante de Sistemas | Angular &amp; TypeScript | Supabase | UI/UX Design</span>
     <h1>Adrian De la Puente Huamaní</h1>
     <p>
       Estudiante de Ingeniería de Sistemas enfocado en el desarrollo Frontend, con experiencia en proyectos
-      académicos utilizando Angular, TypeScript y Firebase. Cuento con conocimientos en diseño UI/UX, desarrollo web
-      y bases de datos. Interesado en crear interfaces intuitivas y soluciones tecnológicas eficientes.
+      académicos utilizando Angular, TypeScript y bases de datos. Cuento con conocimientos en diseño UI/UX,
+      desarrollo web y aplicaciones multiplataforma para crear interfaces intuitivas y eficientes.
     </p>
     <div class="cta-buttons">
-      <a href="https://www.linkedin.com/in/de-la-puente-15246425b/" target="_blank"
+      <a href="#proyectos" class="btn btn-primary">
+        <i class="fas fa-folder-open" aria-hidden="true"></i> Ver Proyectos
+      </a>
+      <a
+        href="https://github.com/Adrian116-code"
+        target="_blank"
+        rel="noopener noreferrer"
         class="btn btn-secondary">
-        <i class="fab fa-linkedin"></i> LinkedIn
+        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+      </a>
+      <a
+        href="https://www.linkedin.com/in/de-la-puente-15246425b/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary">
+        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
       </a>
     </div>
   </div>
@@ -35,301 +54,132 @@
 
 <section id="proyectos">
   <h2 class="section-title">Proyectos</h2>
+  <p class="section-subtitle">Selecciona un proyecto para ver su ficha técnica tipo README debajo.</p>
 
   <div class="slider-wrapper">
-    <swiper-container slides-per-view="1" space-between="20" breakpoints='{
-        "768": {
-          "slidesPerView": 3,
-          "spaceBetween": 25
-        }
-      }' loop="true" navigation="true" pagination="true">
+    <swiper-container
+      slides-per-view="1"
+      space-between="20"
+      breakpoints='{"768":{"slidesPerView":3,"spaceBetween":25}}'
+      navigation="true"
+      pagination="true">
+      @for (project of projects; track project.id) {
+        <swiper-slide>
+          <div class="carousel-card" [class.is-selected]="selectedProjectId === project.id">
+            <div>
+              <h3>{{ project.title }}</h3>
+              <p class="card-tagline">{{ project.shortSubtitle }}</p>
+            </div>
 
-      <swiper-slide>
-        <div class="carousel-card">
+            <div class="carousel-icon">
+              <img [src]="project.logoUrl" [alt]="project.logoAlt" loading="lazy">
+            </div>
 
-          <h3>Portafolio Profesional Web</h3>
-
-          <div class="carousel-icon">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Angular_gradient_logo.png" alt="Angular Logo">
+            <button
+              type="button"
+              class="btn-access"
+              [class.active]="selectedProjectId === project.id"
+              [attr.aria-expanded]="selectedProjectId === project.id"
+              (click)="selectProject(project.id)">
+              {{ selectedProjectId === project.id ? 'Viendo README' : 'Ver README' }}
+            </button>
           </div>
-
-          <button class="btn-access" (click)="toggleAngular()">
-            Acceder al Proyecto
-          </button>
-
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>E-commerce Supabase</h3>
-          <div class="carousel-icon">
-            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/supabase.webp" alt="Supabase Logo">
-          </div>
-          <button class="btn-access" (click)="toggleSupabase()">
-            Acceder al Proyecto
-          </button>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Proyecto Unity</h3>
-          <div class="carousel-icon">
-            <img src="https://images.seeklogo.com/logo-png/27/2/unity-logo-png_seeklogo-274050.png" alt="Unity Logo">
-          </div>
-          <button class="btn-access" (click)="toggleUnity()">
-            Acceder al Proyecto
-          </button>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Proyecto Android</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Android_Studio_Logo_%282023%29.svg/3840px-Android_Studio_Logo_%282023%29.svg.png"
-              alt="Android Studio Logo">
-          </div>
-          <button class="btn-access" (click)="toggleAndroid()">
-            Acceder al Proyecto
-          </button>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Proyecto Python</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1280px-Python-logo-notext.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-              alt="Python Logo">
-          </div>
-          <button class="btn-access" (click)="togglePython()">
-            Acceder al Proyecto
-          </button>
-        </div>
-      </swiper-slide>
-
+        </swiper-slide>
+      }
     </swiper-container>
-
   </div>
 
-  <div class="overlay-login" *ngIf="MostrarAngular" (click)="toggleAngular()">
-    <div class="login-card" (click)="$event.stopPropagation()">
-      <h3>Portafolio Profesional Web</h3>
-      <p>Selecciona una acción para continuar</p>
-      <div class="button-group">
-        <a href="https://github.com/Adrian116-code/Mi-Portafolio" target="_blank" class="btn-href">
-          Ver Código Source
-        </a>
+  @if (selectedProject; as project) {
+    <article id="project-readme" class="readme-panel" aria-live="polite">
+      <div class="readme-header">
+        <div>
+          <span class="readme-repo">Adrian116-code/{{ project.repoName }} · README.md</span>
+          <h3>{{ project.title }}</h3>
+        </div>
+
+        <div class="readme-actions">
+          <a
+            [href]="project.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary">
+            Ver en GitHub
+          </a>
+          @if (project.liveUrl) {
+            <a
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary">
+              Demo en vivo
+            </a>
+          }
+          <button
+            type="button"
+            class="readme-close"
+            aria-label="Cerrar detalle del proyecto"
+            (click)="closeProjectDetail()">
+            Cerrar
+          </button>
+        </div>
       </div>
 
-      <button class="btn btn-secondary" (click)="toggleAngular()">
-        Cancelar
-      </button>
-    </div>
-  </div>
+      <p class="readme-summary">{{ project.summary }}</p>
 
-  <div class="overlay-login" *ngIf="MostrarSupabase" (click)="toggleSupabase()">
+      <hr class="readme-divider">
 
-    <div class="login-card" (click)="$event.stopPropagation()">
-      <h3>E-commerce Supabase</h3>
-      <p>Selecciona una acción para continuar</p>
-      <div class="button-group">
-        <a href="https://github.com/Adrian116-code/proyecto-e-commerce-2026" target="_blank" class="btn-href">
-          Ver Código Source
-        </a>
+      <div class="readme-columns">
+        <div class="readme-section">
+          <h4>Características</h4>
+          <ul class="readme-list">
+            @for (item of project.highlights; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="readme-section">
+          <h4>Tecnologías</h4>
+          <div class="tech-tags">
+            @for (tech of project.stack; track tech) {
+              <span class="tech-tag">{{ tech }}</span>
+            }
+          </div>
+        </div>
       </div>
-      <button class="btn btn-secondary" (click)="toggleSupabase()">
-        Cancelar
-      </button>
-    </div>
-  </div>
-
-  <div class="overlay-login" *ngIf="MostrarUnity" (click)="toggleUnity()">
-    <div class="login-card" (click)="$event.stopPropagation()">
-      <h3>Proyecto Unity</h3>
-      <p>Selecciona una acción para continuar</p>
-      <div class="button-group">
-        <a href="https://github.com/Adrian116-code/Retrojump" target="_blank" class="btn-href">
-          Ver Código Source
-        </a>
-      </div>
-      <button class="btn btn-secondary" (click)="toggleUnity()">
-        Cancelar
-      </button>
-    </div>
-  </div>
-
-  <div class="overlay-login" *ngIf="MostrarAndroid" (click)="toggleAndroid()">
-    <div class="login-card" (click)="$event.stopPropagation()">
-      <h3>Proyecto Android</h3>
-      <p>Selecciona una acción para continuar</p>
-      <div class="button-group">
-        <a href="https://github.com/Adrian116-code/Alcamen-Proyecto-Final" target="_blank" class="btn-href">
-          Ver Código Source
-        </a>
-      </div>
-      <button class="btn btn-secondary" (click)="toggleAndroid()">
-        Cancelar
-      </button>
-    </div>
-  </div>
-
-  <div class="overlay-login" *ngIf="MostrarPython" (click)="togglePython()">
-    <div class="login-card" (click)="$event.stopPropagation()">
-      <h3>Proyecto Python</h3>
-      <p>Selecciona una acción para continuar</p>
-      <div class="button-group">
-        <a href="https://github.com/Adrian116-code/Proyecto-Ciberseguridad" target="_blank" class="btn-href">
-          Ver Código Source
-        </a>
-      </div>
-      <button class="btn btn-secondary" (click)="togglePython()">
-        Cancelar
-      </button>
-    </div>
-  </div>
+    </article>
+  }
 </section>
 
 <section id="certificados">
   <h2 class="section-title">Certificados</h2>
+  <p class="section-subtitle">Formación en desarrollo web, redes, sistemas operativos e inglés.</p>
+
   <div class="slider-wrapper">
-    <swiper-container slides-per-view="1" space-between="20" breakpoints='{
-          "768": {
-            "slidesPerView": 3,
-            "spaceBetween": 25
-          }
-        }' loop="true" navigation="true" pagination="true">
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado Linux</h3>
-          <div class="carousel-icon">
-            <img src="https://images.vexels.com/media/users/3/140692/isolated/svg/72d1f12edf758d24f5b6db73bac4f297.svg"
-              alt="Linux Logo">
+    <swiper-container
+      slides-per-view="1"
+      space-between="20"
+      breakpoints='{"768":{"slidesPerView":3,"spaceBetween":25}}'
+      loop="true"
+      navigation="true"
+      pagination="true">
+      @for (cert of certificates; track cert.title) {
+        <swiper-slide>
+          <div class="carousel-card">
+            <h3>{{ cert.title }}</h3>
+            <div class="carousel-icon">
+              <img [src]="cert.logoUrl" [alt]="cert.logoAlt" loading="lazy">
+            </div>
+            <a
+              [href]="cert.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-access">
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver Certificado
+            </a>
           </div>
-          <a href="https://drive.google.com/file/d/1y9DltKE-pp6-JLNUsktV__2KbfFvu-XM/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado HTML</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/500px-HTML5_logo_and_wordmark.svg.png"
-              alt="HTML5 Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1VlgCwPq1cwJDmkWBw_-9pfhpDclSwNzk/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado CSS</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/250px-CSS3_logo_and_wordmark.svg.png"
-              alt="CSS3 Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1MZGGsc9Sb9gMC6zApOBppYNaeBtvGWML/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado JavaScript Essentials 01</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://static.vecteezy.com/system/resources/thumbnails/027/127/463/small_2x/javascript-logo-javascript-icon-transparent-free-png.png"
-              alt="CSS3 Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1HV72jAgxTF_MWr-GOteSjOGec0GKdIJd/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado JavaScript Essentials 02</h3>
-          <div class="carousel-icon">
-            <img
-              src="https://static.vecteezy.com/system/resources/thumbnails/027/127/463/small_2x/javascript-logo-javascript-icon-transparent-free-png.png"
-              alt="CSS3 Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1Z-CTPR2f8NklBzmt1GnRniuCcoLteUHm/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado CCNA 01</h3>
-          <div class="carousel-icon">
-            <img src="https://logodownload.org/wp-content/uploads/2014/04/cisco-logo-0.png" alt="Cisco Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1JPsTrUBt-pCPkmZ3kyb4C8xfYmWGt6LK/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado CCNA 02</h3>
-          <div class="carousel-icon">
-            <img src="https://logodownload.org/wp-content/uploads/2014/04/cisco-logo-0.png" alt="Cisco Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1TLfgJejZda09GBZCWKWAfxA4Zg11ns9g/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado Introducción a Ciberseguridad</h3>
-          <div class="carousel-icon">
-            <img src="https://logodownload.org/wp-content/uploads/2014/04/cisco-logo-0.png" alt="Cisco Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/12MIN9qeqxOA4PKaUelLpdGptauBbsMq8/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
-      <swiper-slide>
-        <div class="carousel-card">
-          <h3>Certificado ICPNA</h3>
-          <div class="carousel-icon">
-            <img src="https://iepalfrednobel.edu.pe/wp-content/uploads/2022/11/logo-icpna.png" alt="ICPNA Logo">
-          </div>
-          <a href="https://drive.google.com/file/d/1MH-VrN4y7uXoA3h_B467wz_cWYtIB7uZ/view?usp=drive_link"
-            target="_blank" class="btn-access">
-            Ver Certificado
-          </a>
-        </div>
-      </swiper-slide>
-
+        </swiper-slide>
+      }
     </swiper-container>
   </div>
 </section>
@@ -339,31 +189,41 @@
 
   <div class="skills-grid">
     <div class="skill-card">
-      <i class="fab fa-angular"></i>
+      <i class="fab fa-angular" aria-hidden="true"></i>
       <h3>Frontend</h3>
       <p>Angular, TypeScript, HTML5, CSS3, JavaScript</p>
     </div>
     <div class="skill-card">
-      <i class="fas fa-database"></i>
-      <h3>Backend & BD</h3>
-      <p>Supabase, MySQL, Firebase</p>
+      <i class="fas fa-database" aria-hidden="true"></i>
+      <h3>Backend &amp; BD</h3>
+      <p>Supabase, MySQL, Firebase, Flask (Python)</p>
     </div>
     <div class="skill-card">
-      <i class="fas fa-code-branch"></i>
-      <h3>Herramientas & Deploy</h3>
+      <i class="fas fa-code-branch" aria-hidden="true"></i>
+      <h3>Herramientas &amp; Deploy</h3>
       <p>Git, GitHub Pages, Cloudflare Pages, VS Code</p>
     </div>
     <div class="skill-card">
-      <i class="fas fa-mobile-alt"></i>
-      <h3>Móvil & Otros</h3>
-      <p>Android Studio, Unity</p>
+      <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+      <h3>Móvil &amp; Otros</h3>
+      <p>Android Studio (Java/Room), Unity (C#)</p>
     </div>
   </div>
-
 </section>
 
-<footer>
-  <p style="font-size: 1em; " class="elemento-web">981 549 150</p>
-  <p style="font-size: 10m;" class="elemento-web">Chorrillos, Lima, Perú</p>
-  <p style="font-size: 1em; " class="elemento-web">delapuenteadrian3@gmail.com</p>
+<footer id="contacto">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a class="footer-link" href="tel:+51981549150">
+        <i class="fas fa-phone" aria-hidden="true"></i> 981 549 150
+      </a>
+      <span class="footer-link">
+        <i class="fas fa-location-dot" aria-hidden="true"></i> Chorrillos, Lima, Perú
+      </span>
+      <a class="footer-link" href="mailto:delapuenteadrian3@gmail.com">
+        <i class="fas fa-envelope" aria-hidden="true"></i> delapuenteadrian3&#64;gmail.com
+      </a>
+    </div>
+    <p class="footer-copy">Adrian De la Puente Huamaní · Portafolio Web</p>
+  </div>
 </footer>
