@@ -1,85 +1,66 @@
-<header>
-  <nav>
-    <a class="logo" href="#inicio" (click)="closeMenu()">Mi Portafolio</a>
-
+<header class="hero" id="inicio">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="name" href="#inicio">Mi Portafolio</a>
+    <select #tema class="theme" aria-label="Tema de la página" [value]="theme" (change)="setTheme(tema.value)">
+      <option value="claro">Claro</option>
+      <option value="oscuro">Oscuro</option>
+      <option value="sistema">Sistema</option>
+    </select>
     <button
-      class="menu-toggle"
       type="button"
-      [attr.aria-expanded]="menuAbierto"
-      [attr.aria-label]="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+      class="menu-toggle"
+      aria-controls="menu"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
       (click)="toggleMenu()">
-      <i class="fas" [class.fa-bars]="!menuAbierto" [class.fa-times]="menuAbierto" aria-hidden="true"></i>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path [attr.d]="menuOpen ? 'M5 5l14 14M19 5L5 19' : 'M3 6h18M3 12h18M3 18h18'" />
+      </svg>
     </button>
-
-    <ul class="nav-links" [class.active]="menuAbierto">
-      <li><a href="#inicio" (click)="closeMenu()">Inicio</a></li>
-      <li><a href="#proyectos" (click)="closeMenu()">Proyectos</a></li>
-      <li><a href="#certificados" (click)="closeMenu()">Certificados</a></li>
-      <li><a href="#conocimientos" (click)="closeMenu()">Conocimientos</a></li>
-      <li><a href="#contacto" (click)="closeMenu()">Contacto</a></li>
+    <ul id="menu" class="nav-links" [class.open]="menuOpen" (click)="closeMenu()">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#conocimientos">Conocimientos</a></li>
+      <li><a href="#certificados">Certificados</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
+
+  <div class="wrap intro">
+    <p class="badge">Practicante de Sistemas | Angular &amp; TypeScript | Supabase | UI/UX Design</p>
+    <h1>Adrian De la Puente</h1>
+    <p class="lead">
+      Estudio Ingeniería de Sistemas en Lima y me enfoco en frontend. Hasta ahora he hecho una tienda web, un
+      videojuego y una app de almacén, entre otras cosas.
+    </p>
+    <p class="links">
+      <a class="btn" href="https://github.com/Adrian116-code" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/de-la-puente-15246425b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </div>
 </header>
 
-<section id="inicio" class="hero">
-  <div class="hero-content">
-    <span class="badge">Practicante de Sistemas | Angular &amp; TypeScript | Supabase | UI/UX Design</span>
-    <h1>Adrian De la Puente Huamaní</h1>
-    <p>
-      Estudiante de Ingeniería de Sistemas enfocado en el desarrollo Frontend, con experiencia en proyectos
-      académicos utilizando Angular, TypeScript y bases de datos. Cuento con conocimientos en diseño UI/UX,
-      desarrollo web y aplicaciones multiplataforma para crear interfaces intuitivas y eficientes.
-    </p>
-    <div class="cta-buttons">
-      <a href="#proyectos" class="btn btn-primary">
-        <i class="fas fa-folder-open" aria-hidden="true"></i> Ver Proyectos
-      </a>
-      <a
-        href="https://github.com/Adrian116-code"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-secondary">
-        <i class="fab fa-github" aria-hidden="true"></i> GitHub
-      </a>
-      <a
-        href="https://www.linkedin.com/in/de-la-puente-15246425b/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-secondary">
-        <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-      </a>
-    </div>
-  </div>
-</section>
+<main>
+  <section id="proyectos" class="wrap">
+    <h2>Lo que he hecho</h2>
 
-<section id="proyectos">
-  <h2 class="section-title">Proyectos</h2>
-  <p class="section-subtitle">Selecciona un proyecto para ver su ficha técnica tipo README debajo.</p>
-
-  <div class="slider-wrapper">
     <swiper-container
       slides-per-view="1"
       space-between="20"
-      breakpoints='{"768":{"slidesPerView":3,"spaceBetween":25}}'
+      breakpoints='{"600":{"slidesPerView":2},"960":{"slidesPerView":3}}'
       navigation="true"
-      pagination="true">
+      pagination="true"
+      pagination-clickable="true">
       @for (project of projects; track project.id) {
         <swiper-slide>
-          <div class="carousel-card" [class.is-selected]="selectedProjectId === project.id">
-            <div>
-              <h3>{{ project.title }}</h3>
-              <p class="card-tagline">{{ project.shortSubtitle }}</p>
-            </div>
-
-            <div class="carousel-icon">
-              <img [src]="project.logoUrl" [alt]="project.logoAlt" loading="lazy">
-            </div>
-
+          <div class="card" [class.is-selected]="selectedProjectId === project.id">
+            <img [src]="project.logoUrl" [alt]="project.logoAlt" loading="lazy">
+            <h3>{{ project.title }}</h3>
+            <p class="muted">{{ project.shortSubtitle }}</p>
             <button
               type="button"
-              class="btn-access"
-              [class.active]="selectedProjectId === project.id"
+              class="btn"
               [attr.aria-expanded]="selectedProjectId === project.id"
+              [attr.aria-label]="'Ver README de ' + project.title"
               (click)="selectProject(project.id)">
               {{ selectedProjectId === project.id ? 'Viendo README' : 'Ver README' }}
             </button>
@@ -87,143 +68,109 @@
         </swiper-slide>
       }
     </swiper-container>
-  </div>
 
-  @if (selectedProject; as project) {
-    <article id="project-readme" class="readme-panel" aria-live="polite">
-      <div class="readme-header">
-        <div>
-          <span class="readme-repo">Adrian116-code/{{ project.repoName }} · README.md</span>
-          <h3>{{ project.title }}</h3>
+    @if (selectedProject; as project) {
+      <article id="project-readme" class="readme" aria-live="polite">
+        <div class="readme-header">
+          <div>
+            <p class="muted">Adrian116-code/{{ project.repoName }}</p>
+            <h3>{{ project.title }}</h3>
+          </div>
+          <button type="button" class="readme-close" (click)="closeProjectDetail()">Cerrar</button>
         </div>
 
-        <div class="readme-actions">
-          <a
-            [href]="project.repoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary">
-            Ver en GitHub
-          </a>
-          @if (project.liveUrl) {
-            <a
-              [href]="project.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary">
-              Demo en vivo
-            </a>
+        @if (project.capture; as capture) {
+          <img
+            class="shot"
+            [src]="capture.src"
+            [alt]="capture.alt"
+            [attr.width]="capture.width"
+            [attr.height]="capture.height">
+          @if (capture.note) {
+            <p class="muted capture-note">{{ capture.note }}</p>
           }
-          <button
-            type="button"
-            class="readme-close"
-            aria-label="Cerrar detalle del proyecto"
-            (click)="closeProjectDetail()">
-            Cerrar
-          </button>
-        </div>
-      </div>
+        }
 
-      <p class="readme-summary">{{ project.summary }}</p>
+        <p class="readme-summary">{{ project.summary }}</p>
 
-      <hr class="readme-divider">
-
-      <div class="readme-columns">
-        <div class="readme-section">
-          <h4>Características</h4>
-          <ul class="readme-list">
-            @for (item of project.highlights; track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-        </div>
-
-        <div class="readme-section">
-          <h4>Tecnologías</h4>
-          <div class="tech-tags">
-            @for (tech of project.stack; track tech) {
-              <span class="tech-tag">{{ tech }}</span>
-            }
+        <div class="readme-columns">
+          <div>
+            <h4>Características</h4>
+            <ul>
+              @for (item of project.highlights; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h4>Tecnologías</h4>
+            <p>{{ project.stack.join(', ') }}</p>
           </div>
         </div>
-      </div>
-    </article>
-  }
-</section>
 
-<section id="certificados">
-  <h2 class="section-title">Certificados</h2>
-  <p class="section-subtitle">Formación en desarrollo web, redes, sistemas operativos e inglés.</p>
+        <p class="links">
+          <a class="btn" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+          @if (project.liveUrl) {
+            <a class="text-link" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">Demo en vivo</a>
+          }
+        </p>
+      </article>
+    }
+  </section>
 
-  <div class="slider-wrapper">
+  <section id="conocimientos" class="wrap split">
+    <h2>Con qué trabajo</h2>
+    <dl class="rows">
+      @for (skill of skills; track skill.area) {
+        <div class="row">
+          <dt>{{ skill.area }}</dt>
+          <dd>{{ skill.tools }}</dd>
+          <dd class="muted">{{ skill.usedIn }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section id="certificados" class="wrap">
+    <h2>Certificados</h2>
+    <p class="muted">Los cursos de Cisco los llevé en la Universidad Privada del Norte.</p>
+
     <swiper-container
       slides-per-view="1"
       space-between="20"
-      breakpoints='{"768":{"slidesPerView":3,"spaceBetween":25}}'
-      loop="true"
+      breakpoints='{"600":{"slidesPerView":2},"960":{"slidesPerView":3}}'
       navigation="true"
-      pagination="true">
-      @for (cert of certificates; track cert.title) {
+      pagination="true"
+      pagination-clickable="true">
+      @for (cert of certificates; track cert.url) {
         <swiper-slide>
-          <div class="carousel-card">
+          <div class="card">
+            <img [src]="cert.logoUrl" [alt]="cert.logoAlt" loading="lazy">
             <h3>{{ cert.title }}</h3>
-            <div class="carousel-icon">
-              <img [src]="cert.logoUrl" [alt]="cert.logoAlt" loading="lazy">
-            </div>
+            <p class="muted">{{ cert.issuer }}, {{ cert.date }}</p>
             <a
+              class="btn"
               [href]="cert.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-access">
-              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver Certificado
+              [attr.aria-label]="'Ver certificado de ' + cert.title">
+              Ver certificado
             </a>
           </div>
         </swiper-slide>
       }
     </swiper-container>
-  </div>
-</section>
-
-<section id="conocimientos">
-  <h2 class="section-title">Conocimientos Técnicos</h2>
-
-  <div class="skills-grid">
-    <div class="skill-card">
-      <i class="fab fa-angular" aria-hidden="true"></i>
-      <h3>Frontend</h3>
-      <p>Angular, TypeScript, HTML5, CSS3, JavaScript</p>
-    </div>
-    <div class="skill-card">
-      <i class="fas fa-database" aria-hidden="true"></i>
-      <h3>Backend &amp; BD</h3>
-      <p>Supabase, MySQL, Firebase, Flask (Python)</p>
-    </div>
-    <div class="skill-card">
-      <i class="fas fa-code-branch" aria-hidden="true"></i>
-      <h3>Herramientas &amp; Deploy</h3>
-      <p>Git, GitHub Pages, Cloudflare Pages, VS Code</p>
-    </div>
-    <div class="skill-card">
-      <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-      <h3>Móvil &amp; Otros</h3>
-      <p>Android Studio (Java/Room), Unity (C#)</p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer id="contacto">
-  <div class="footer-content">
-    <div class="footer-links">
-      <a class="footer-link" href="tel:+51981549150">
-        <i class="fas fa-phone" aria-hidden="true"></i> 981 549 150
-      </a>
-      <span class="footer-link">
-        <i class="fas fa-location-dot" aria-hidden="true"></i> Chorrillos, Lima, Perú
-      </span>
-      <a class="footer-link" href="mailto:delapuenteadrian3@gmail.com">
-        <i class="fas fa-envelope" aria-hidden="true"></i> delapuenteadrian3&#64;gmail.com
-      </a>
-    </div>
-    <p class="footer-copy">Adrian De la Puente Huamaní · Portafolio Web</p>
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Soy Adrian De la Puente Huamaní y puedes encontrarme aquí:</p>
+    <p class="contact">
+      <span>delapuenteadrian3&#64;gmail.com</span>
+      <span>981 549 150</span>
+      <span>Chorrillos, Lima, Perú</span>
+    </p>
   </div>
 </footer>

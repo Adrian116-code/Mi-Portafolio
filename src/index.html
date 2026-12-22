@@ -8,38 +8,32 @@
 
   <base href="/">
 
+  <!-- Aplica el tema guardado antes de pintar la página -->
+  <script>
+    try {
+      const tema = localStorage.getItem('tema');
+      if (tema === 'claro' || tema === 'oscuro') document.documentElement.dataset.tema = tema;
+    } catch {}
+  </script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1">
   <meta
     name="description"
-    content="Portafolio web de Adrian De la Puente Huamaní, estudiante de Ingeniería de Sistemas enfocado en desarrollo Frontend con Angular, TypeScript y diseño UI/UX.">
+    content="Portafolio de Adrian De la Puente Huamaní, estudiante de Ingeniería de Sistemas en Lima enfocado en frontend con Angular y TypeScript.">
 
   <link
     rel="icon"
     type="image/svg+xml"
     href="favicon.svg">
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com">
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
-    rel="stylesheet">
-
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js">
-  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adrian De la Puente Huamaní, desarrollo frontend">
+  <meta property="og:description" content="Una tienda con Angular y Supabase, un videojuego en Unity y una app de almacén para Android.">
+  <meta property="og:url" content="https://adrian116-code.github.io/Mi-Portafolio/">
+  <meta property="og:image" content="https://adrian116-code.github.io/Mi-Portafolio/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
 </head>
 
